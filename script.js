@@ -517,10 +517,9 @@ const displayWordDetails = (wordData) => {
 
             <div class="flex flex-wrap gap-2">
 
-                ${
-                    synonyms.length > 0
+                ${synonyms.length > 0
 
-                    ? synonyms.map((item) => `
+            ? synonyms.map((item) => `
 
                         <span class="badge badge-lg badge-outline p-4">
 
@@ -530,8 +529,8 @@ const displayWordDetails = (wordData) => {
 
                     `).join('')
 
-                    : '<p class="text-gray-500">No synonyms available</p>'
-                }
+            : '<p class="text-gray-500">No synonyms available</p>'
+        }
 
             </div>
 
@@ -624,6 +623,47 @@ wordModal.addEventListener('click', (event) => {
 
 });
 
+const loadDatabySearch = async () => {
+    const api_url = 'https://openapi.programming-hero.com/api/words/all';
+    
+
+    try {
+        const searchInput = document.getElementById('search');
+        const inputValue = searchInput.value.trim().toLowerCase();
+
+        // api request
+        const response = await fetch(api_url);
+
+        // http error check
+        if (!response.ok) {
+            throw new Error(`HTTP ERROR: ${response.status}`);
+        }
+
+        // convert to js data
+        const data = await response.json();
+        const allData = data.data || [];
+
+        // filter (case-insensitive, safe against missing words)
+        const filteredData = allData.filter(item =>
+            item.word && item.word.toLowerCase().includes(inputValue)
+        );
+
+        if (filteredData.length === 0) {
+            console.log('No words found');
+            return [];
+        }
+
+        loadDisplayData(filteredData);
+        searchInput.value = '';
+
+        return filteredData;
+    } catch (error) {
+        console.log(error.message);
+        return [];
+    }
+
+
+};
 
 
 // Load Lesson Buttons

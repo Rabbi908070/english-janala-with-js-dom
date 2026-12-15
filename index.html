@@ -12,7 +12,8 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
 
     <style>
         .active {
@@ -59,11 +60,11 @@
 
                     <div class="flex items-center gap-1">
 
-                        <p class="font-semibold text-lg">English</p>
+                        <p class="font-semibold text-sm lg:text-lg">English</p>
 
-                        <img src="assets/logo.png" alt="logo">
+                        <img src="assets/logo.png" alt="logo" class="w-6 lg:w-auto">
 
-                        <p class="text-lg font-medium">জানালা</p>
+                        <p class="lg:text-lg text-sm font-medium">জানালা</p>
 
                     </div>
 
@@ -172,9 +173,14 @@
 
         </section>
 
-
+        <!-- search input -->
+        <section class="flex justify-center items-center my-8">
+            <input id="search" type="text" placeholder="Type here" class="input border-gray-300 outline-none" />
+            <button onclick="loadDatabySearch()" class="btn btn-primary rounded-l-none z-10">Search</button>
+        </section>
         <!-- Vocabulary Cards -->
         <section id="card-container" class="container mx-auto px-4">
+            <button class="btn">Search</button>
 
             <div id="empty-state" class="h-56 bg-gray-200 flex justify-center items-center flex-col gap-3 rounded-xl">
 
@@ -190,7 +196,82 @@
 
         </section>
 
+        <!-- frequently asked qustion -->
+        <section class="container mx-auto">
+            <!-- title -->
+            <div class="my-10">
+                <h2 class="text-3xl text-center font-bold"><span class="text-[#00bcff]">Frequently</span> Asked
+                    Question..!</h2>
+
+                <div class="my-10">
+                    <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                        <input type="radio" name="my-accordion-3" />
+                        <div class="collapse-title font-semibold">1. How can I start learning English on this website?
+                        </div>
+                        <div class="collapse-content text-sm">Click the "Sign Up" button in the top right corner and
+                            follow the registration process.</div>
+                    </div>
+                    <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                        <input type="radio" name="my-accordion-3" />
+                        <div class="collapse-title font-semibold">2. Is this website free to use?</div>
+                        <div class="collapse-content text-sm">Click on "Forgot Password" on the login page and follow
+                            the instructions sent to your email.</div>
+                    </div>
+                    <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                        <input type="radio" name="my-accordion-3" />
+                        <div class="collapse-title font-semibold">3. How can I build my English vocabulary?</div>
+                        <div class="collapse-content text-sm">Go to "My Account" settings and select "Edit Profile" to
+                            make changes.</div>
+                    </div>
+                    <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                        <input type="radio" name="my-accordion-3" />
+                        <div class="collapse-title font-semibold">4. Do I need to create an account?</div>
+                        <div class="collapse-content text-sm">Go to "My Account" settings and select "Edit Profile" to
+                            make changes.</div>
+                    </div>
+                    <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                        <input type="radio" name="my-accordion-3" />
+                        <div class="collapse-title font-semibold">5. Do you offer certificates for completed courses?
+                        </div>
+                        <div class="collapse-content text-sm">Go to "My Account" settings and select "Edit Profile" to
+                            make changes.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
     </main>
+
+    <footer class="bg-gray-100 border-t border-gray-200">
+        <div class="container mx-auto px-6 py-6 flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
+
+            <!-- left side div -->
+            <div class="flex items-center justify-center gap-2">
+                <p class="text-base lg:text-xl font-bold text-gray-800">English</p>
+                <img src="assets/logo.png" alt="logo" class="h-6 lg:h-8 w-auto">
+                <p class="text-base lg:text-xl font-semibold text-gray-800">জানালা</p>
+            </div>
+
+            <!-- right side div -->
+            <div class="flex items-center justify-center gap-4">
+                <a href="#" aria-label="Facebook"
+                    class="text-gray-600 hover:text-blue-600 transition-colors duration-200">
+                    <i class="fa-brands text-xl lg:text-2xl fa-facebook"></i>
+                </a>
+                <a href="#" aria-label="YouTube"
+                    class="text-gray-600 hover:text-red-600 transition-colors duration-200">
+                    <i class="fa-brands text-xl lg:text-2xl fa-youtube"></i>
+                </a>
+                <a href="#" aria-label="Instagram"
+                    class="text-gray-600 hover:text-pink-600 transition-colors duration-200">
+                    <i class="fa-brands text-xl lg:text-2xl fa-instagram"></i>
+                </a>
+            </div>
+
+        </div>
+    </footer>
 
 
     <!-- ================================= -->
